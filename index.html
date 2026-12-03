@@ -1,15 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>X-Hub | Frontend Class Registration</title>
+    <meta name="theme-color" content="#080d1b">
+    <title>X-Hub | Free Full-Stack Web Development Class</title>
 
-    <!-- Bootstrap -->
+    <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
@@ -17,83 +19,266 @@
             --blue: #1266f1;
             --cyan: #00d4ff;
             --dark: #080d1b;
+            --panel: #101a2e;
+            --muted: #aab5c9;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
 
         body {
+            margin: 0;
+            overflow-x: hidden;
             font-family: 'Poppins', sans-serif;
-            background: #080d1b;
+            background:
+                radial-gradient(circle at 12% 12%, rgba(18, 102, 241, .12), transparent 28rem),
+                radial-gradient(circle at 88% 38%, rgba(0, 212, 255, .08), transparent 25rem),
+                var(--dark);
             color: #fff;
             min-height: 100vh;
         }
 
         .navbar {
-            background: #0d1426;
+            position: relative;
+            z-index: 2;
+            background: rgba(13, 20, 38, .92);
             border-bottom: 1px solid #202c43;
-            padding: 18px 0;
+            padding: 13px 15px;
+            backdrop-filter: blur(12px);
         }
 
-        .navbar-brand {
-            font-size: 25px;
-            font-weight: 800;
-            color: #fff;
-        }
-
-        .navbar-brand span {
-            color: var(--cyan);
+        .logo {
+            display: block;
+            width: min(100%, 310px);
+            height: auto;
+            margin: 0 auto;
+            animation: logoFloat 4s ease-in-out infinite;
         }
 
         .hero {
+            position: relative;
+            isolation: isolate;
             text-align: center;
-            padding: 65px 15px 35px;
+            padding: 76px 15px 48px;
         }
 
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: .22;
+            animation: glowDrift 9s ease-in-out infinite alternate;
+        }
+
+        .hero::before { background: var(--blue); top: 20px; left: 8%; }
+        .hero::after { background: var(--cyan); right: 8%; bottom: 0; animation-delay: -4s; }
+
         .hero .tag {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             background: rgba(0, 212, 255, .1);
+            border: 1px solid rgba(0, 212, 255, .25);
             color: var(--cyan);
-            padding: 8px 17px;
+            padding: 9px 18px;
             border-radius: 30px;
             font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: .7px;
+            margin-bottom: 22px;
+            animation: fadeDown .8s both;
         }
 
         .hero h1 {
-            font-size: clamp(30px, 5vw, 46px);
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: clamp(32px, 5.5vw, 58px);
+            line-height: 1.16;
             font-weight: 800;
+            letter-spacing: -1.7px;
+            animation: fadeUp .9s .1s both;
         }
 
         .hero h1 span {
-            color: var(--cyan);
+            display: inline-block;
+            background: linear-gradient(90deg, #fff, var(--cyan), #65a0ff);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: gradientMove 5s linear infinite;
         }
 
         .hero p {
-            color: #aab5c9;
+            color: var(--muted);
             font-size: 14px;
-            max-width: 600px;
-            margin: 15px auto;
+            max-width: 690px;
+            margin: 20px auto 0;
+            line-height: 1.9;
+            animation: fadeUp .9s .25s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+            animation: fadeUp .9s .4s both;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: transform .25s, box-shadow .25s, background .25s;
+        }
+
+        .hero-btn.primary {
+            color: #fff;
+            background: linear-gradient(90deg, var(--blue), #00bce8);
+            box-shadow: 0 8px 25px rgba(18, 102, 241, .2);
+        }
+
+        .hero-btn.secondary {
+            color: var(--cyan);
+            border: 1px solid rgba(0, 212, 255, .4);
+            background: rgba(0, 212, 255, .05);
+        }
+
+        .hero-btn:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0, 212, 255, .15); }
+
+        .free-strip {
+            width: min(920px, calc(100% - 30px));
+            margin: 0 auto 55px;
+            padding: 22px;
+            text-align: center;
+            background: linear-gradient(115deg, rgba(18, 102, 241, .13), rgba(0, 212, 255, .08));
+            border: 1px solid rgba(0, 212, 255, .25);
+            border-radius: 16px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, .15);
+        }
+
+        .free-strip strong { color: var(--cyan); }
+
+        .content-section {
+            width: min(1050px, calc(100% - 30px));
+            margin: 0 auto 65px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .section-heading .eyebrow {
+            color: var(--cyan);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(24px, 4vw, 34px);
+            font-weight: 800;
+            margin: 9px 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .learning-card {
+            height: 100%;
+            padding: 27px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(16, 26, 46, .98), rgba(11, 19, 36, .98));
+            border: 1px solid #263650;
+            transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+        }
+
+        .learning-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(0, 212, 255, .55);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .22);
+        }
+
+        .learning-icon {
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            margin-bottom: 18px;
+            color: var(--cyan);
+            background: rgba(0, 212, 255, .1);
+            font-size: 23px;
+        }
+
+        .learning-card h3 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .learning-card p,
+        .learning-card li {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.85;
+        }
+
+        .learning-card ul { padding-left: 18px; margin: 14px 0 0; }
+        .learning-card li { padding: 3px 0; }
+
+        .journey-note {
+            margin-top: 20px;
+            padding: 18px 20px;
+            background: rgba(0, 212, 255, .055);
+            border-left: 3px solid var(--cyan);
+            border-radius: 8px;
+            color: #c5cede;
+            font-size: 12px;
             line-height: 1.8;
         }
 
-        .form-container {
-            max-width: 800px;
+        .registration-wrap {
+            width: min(800px, calc(100% - 30px));
             margin: 0 auto 70px;
-            padding: 0 15px;
         }
 
         .registration-card {
-            background: #101a2e;
+            background: rgba(16, 26, 46, .96);
             border: 1px solid #263650;
             border-radius: 18px;
             padding: 35px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .18);
+        }
+
+        .form-intro {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            margin-top: -8px;
+            margin-bottom: 22px;
         }
 
         .section-title {
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 700;
             color: var(--cyan);
             margin: 30px 0 20px;
@@ -101,13 +286,11 @@
             border-bottom: 1px solid #293850;
         }
 
-        .section-title:first-child {
-            margin-top: 0;
-        }
+        .section-title:first-child { margin-top: 0; }
 
         .form-label {
             color: #e5eaf3;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 500;
             margin-bottom: 9px;
         }
@@ -130,32 +313,18 @@
             box-shadow: 0 0 0 3px rgba(0, 212, 255, .12);
         }
 
-        .form-control::placeholder {
-            color: #718096;
-        }
+        .form-control::placeholder { color: #718096; }
+        .form-select option { background: #101a2e; color: #fff; }
+        .form-check { margin-bottom: 12px; }
+        .form-check-label { color: #c5cede; font-size: 12px; line-height: 1.7; }
+        .form-check-input { background-color: #0b1324; border-color: #50617c; }
+        .form-check-input:checked { background-color: var(--blue); border-color: var(--blue); }
 
-        .form-select option {
-            background: #101a2e;
+        .topic-group-title {
             color: #fff;
-        }
-
-        .form-check {
-            margin-bottom: 12px;
-        }
-
-        .form-check-label {
-            color: #c5cede;
             font-size: 13px;
-        }
-
-        .form-check-input {
-            background-color: #0b1324;
-            border-color: #50617c;
-        }
-
-        .form-check-input:checked {
-            background-color: var(--blue);
-            border-color: var(--blue);
+            font-weight: 700;
+            margin: 12px 0;
         }
 
         .submit-btn {
@@ -166,20 +335,13 @@
             border-radius: 9px;
             padding: 15px;
             font-weight: 700;
+            font-size: 14px;
             margin-top: 20px;
             transition: .3s;
         }
 
-        .submit-btn:hover {
-            opacity: .9;
-            transform: translateY(-2px);
-        }
-
-        .submit-btn:disabled {
-            opacity: .6;
-            cursor: not-allowed;
-            transform: none;
-        }
+        .submit-btn:hover { opacity: .92; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0, 188, 232, .2); }
+        .submit-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
 
         .message {
             display: none;
@@ -187,6 +349,7 @@
             border-radius: 8px;
             margin-top: 18px;
             font-size: 13px;
+            line-height: 1.7;
         }
 
         .footer {
@@ -194,305 +357,433 @@
             color: #718096;
             font-size: 12px;
             padding: 25px 10px;
+            border-top: 1px solid #202c43;
         }
 
-        @media(max-width: 576px) {
-            .registration-card {
-                padding: 22px 17px;
-            }
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
 
-            .hero {
-                padding-top: 45px;
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes glowDrift {
+            from { transform: translate3d(-10px, 0, 0) scale(.9); }
+            to { transform: translate3d(18px, 18px, 0) scale(1.12); }
+        }
+
+        @keyframes gradientMove {
+            to { background-position: 200% center; }
+        }
+
+        @media (max-width: 576px) {
+            .hero { padding-top: 52px; }
+            .hero h1 { letter-spacing: -1px; }
+            .registration-card { padding: 23px 17px; }
+            .learning-card { padding: 22px; }
+            .free-strip { padding: 18px 15px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
             }
+            .reveal { opacity: 1; transform: none; }
         }
     </style>
 </head>
 
 <body>
+    <!-- Brand -->
+    <nav class="navbar">
+        <img src="./xhub-logo.jpeg" alt="X-Hub — Learn. Code. Build." class="logo">
+    </nav>
 
-<!-- Navbar -->
-<nav class="navbar">
-    <div class="text-center mb-4">
-        <img src="/xhub-logo.jpeg"
-         alt="X-Hub Logo"
-         class="img-fluid"
-         style="max-width: 350px; width: 100%; height: auto;">
-    </div>
-    
-</nav>
+    <!-- Hero -->
+    <header class="hero">
+        <div class="tag">🎓 100% FREE ONLINE TRAINING</div>
+        <h1>Learn to Build the Web.<br><span>Frontend to Backend.</span></h1>
+        <p>
+            Join the X-Hub Free Online Web Development Class and learn how to create
+            responsive websites, build the logic behind them, work with databases,
+            and understand how complete web applications come together.
+        </p>
+        <p>
+            Whether you are starting from zero or already know a little coding,
+            this is your opportunity to learn, practise, and build real projects —
+            completely free.
+        </p>
+        <div class="hero-actions">
+            <a class="hero-btn primary" href="#registrationForm">Register for Free →</a>
+            <a class="hero-btn secondary" href="#curriculum">Explore What You'll Learn</a>
+        </div>
+    </header>
 
-<!-- Hero Section -->
-<section class="hero">
-    <div class="tag">FREE ONLINE TRAINING</div>
+    <section class="free-strip reveal">
+        <h2 class="h5 fw-bold mb-2">Your coding journey starts here.</h2>
+        <p class="mb-2 text-white-50 small">
+            Learn the skills behind modern websites — from what users see to the systems working behind the scenes.
+        </p>
+        <strong class="small">FREE ENROLLMENT · NO REGISTRATION FEE · NO TUITION FEE</strong>
+    </section>
 
-    <h1>Start Your <span>Frontend</span><br>Development Journey</h1>
+    <!-- Course information -->
+    <section class="content-section reveal" id="curriculum">
+        <div class="section-heading">
+            <div class="eyebrow">The learning path</div>
+            <h2>What You’ll Learn at X-Hub</h2>
+            <p>
+                Explore both sides of web development and understand how the frontend
+                and backend work together to power a website or web application.
+            </p>
+        </div>
 
-    <p>
-        Ready to learn how to build beautiful and responsive websites?
-        Register for the X-Hub free frontend development class and start
-        turning your ideas into real websites.
-    </p>
-</section>
-
-<!-- Registration Form -->
-<div class="form-container">
-
-    <div class="registration-card">
-
-        <form id="registrationForm">
-
-            <!-- Personal Information -->
-            <h5 class="section-title">01. Personal Information</h5>
-
-            <div class="mb-3">
-                <label class="form-label">Full Name *</label>
-                <input type="text" class="form-control" name="full_name"
-                       placeholder="Enter your full name" required minlength="2">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <article class="learning-card">
+                    <div class="learning-icon">💻</div>
+                    <h3>Frontend Development</h3>
+                    <p>Learn how to build the parts of a website that users see and interact with.</p>
+                    <ul>
+                        <li>HTML — structure and content of web pages</li>
+                        <li>CSS — styling, layouts, and responsive design</li>
+                        <li>Bootstrap — building responsive interfaces</li>
+                        <li>Tailwind CSS — utility-first styling</li>
+                        <li>JavaScript — interactivity and browser logic</li>
+                    </ul>
+                </article>
             </div>
 
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label class="form-label">Email Address *</label>
-                    <input type="email" class="form-control" name="email"
-                           placeholder="example@gmail.com" required>
+            <div class="col-md-6">
+                <article class="learning-card">
+                    <div class="learning-icon">⚙️</div>
+                    <h3>Backend Development</h3>
+                    <p>Understand what happens behind the scenes when users interact with a website.</p>
+                    <ul>
+                        <li>Server-side programming and application logic</li>
+                        <li>PHP and Laravel fundamentals</li>
+                        <li>Working with databases and MySQL</li>
+                        <li>CRUD operations — create, read, update, and delete data</li>
+                        <li>Forms, validation, authentication, and APIs</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+
+        <div class="journey-note">
+            <strong class="text-info">From learning to building:</strong>
+            The goal is to help you understand how frontend interfaces connect to backend
+            functionality and data. You’ll develop your skills through practice and
+            project-based learning as the class progresses.
+        </div>
+    </section>
+
+    <!-- Registration -->
+    <main class="registration-wrap reveal">
+        <div class="section-heading">
+            <div class="eyebrow">Join the class</div>
+            <h2>Register for the Free Online Class</h2>
+            <p>Complete the form below to express your interest. There is no payment required to register.</p>
+        </div>
+
+        <div class="registration-card">
+            <form id="registrationForm">
+                <h5 class="section-title">01. Your Registration Details</h5>
+
+                <div class="mb-3">
+                    <label class="form-label" for="fullName">Full Name *</label>
+                    <input id="fullName" type="text" class="form-control" name="full_name"
+                           placeholder="Enter your full name" required minlength="2">
                 </div>
 
-                <div class="col-md-6 mb-3">
-                    <label class="form-label">WhatsApp Number *</label>
-                    <input type="tel" class="form-control" name="whatsapp"
-                           placeholder="+234..." required>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="email">Email Address *</label>
+                        <input id="email" type="email" class="form-control" name="email"
+                               placeholder="example@gmail.com" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="whatsapp">WhatsApp Number *</label>
+                        <input id="whatsapp" type="tel" class="form-control" name="whatsapp"
+                               placeholder="+234..." required>
+                    </div>
                 </div>
-            </div>
 
-            <div class="mb-3">
-                <label class="form-label">Country *</label>
-                <input type="text" class="form-control" name="country"
-                       placeholder="Enter your country" required>
-            </div>
+                <div class="mb-3">
+                    <label class="form-label" for="country">Country *</label>
+                    <input id="country" type="text" class="form-control" name="country"
+                           placeholder="Enter your country" required>
+                </div>
 
-            <!-- Learning Information -->
-            <h5 class="section-title">02. Learning Information</h5>
+                <h5 class="section-title">02. Your Learning Background</h5>
 
-            <div class="mb-3">
-                <label class="form-label">What is your current coding experience? *</label>
-                <select class="form-select" name="experience_level" required>
-                    <option value="">Select your experience</option>
-                    <option value="Complete beginner">Complete beginner</option>
-                    <option value="Know a little HTML/CSS">I know a little HTML/CSS</option>
-                    <option value="Some coding experience">I have some coding experience</option>
-                </select>
-            </div>
-
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label class="form-label">Do you have a laptop? *</label>
-                    <select class="form-select" name="has_laptop" required>
-                        <option value="">Choose an option</option>
-                        <option value="Yes">Yes</option>
-                        <option value="No">No</option>
+                <div class="mb-3">
+                    <label class="form-label" for="experience">What is your current coding experience? *</label>
+                    <select id="experience" class="form-select" name="experience_level" required>
+                        <option value="">Select your experience</option>
+                        <option value="Complete beginner">Complete beginner</option>
+                        <option value="Know a little HTML/CSS">I know a little HTML/CSS</option>
+                        <option value="Some coding experience">I have some coding experience</option>
                     </select>
                 </div>
 
-                <div class="col-md-6 mb-3">
-                    <label class="form-label">Do you have internet access? *</label>
-                    <select class="form-select" name="has_internet" required>
-                        <option value="">Choose an option</option>
-                        <option value="Yes">Yes</option>
-                        <option value="No">No</option>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="laptop">Do you have a laptop? *</label>
+                        <select id="laptop" class="form-select" name="has_laptop" required>
+                            <option value="">Choose an option</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="internet">Do you have internet access? *</label>
+                        <select id="internet" class="form-select" name="has_internet" required>
+                            <option value="">Choose an option</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h5 class="section-title">03. What Would You Like to Learn?</h5>
+                <label class="form-label mb-2">Select at least one topic that interests you. *</label>
+
+                <div class="topic-group-title">Frontend Development</div>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <div class="form-check">
+                            <input class="form-check-input topic" type="checkbox" value="HTML" id="html">
+                            <label class="form-check-label" for="html">HTML</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input topic" type="checkbox" value="CSS" id="css">
+                            <label class="form-check-label" for="css">CSS</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input topic" type="checkbox" value="Bootstrap" id="bootstrap">
+                            <label class="form-check-label" for="bootstrap">Bootstrap</label>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-check">
+                            <input class="form-check-input topic" type="checkbox" value="Tailwind CSS" id="tailwind">
+                            <label class="form-check-label" for="tailwind">Tailwind CSS</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input topic" type="checkbox" value="JavaScript" id="javascript">
+                            <label class="form-check-label" for="javascript">JavaScript</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-group-title">Backend Development</div>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <div class="form-check">
+                            <input class="form-check-input topic" type="checkbox" value="PHP" id="php">
+                            <label class="form-check-label" for="php">PHP</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input topic" type="checkbox" value="Laravel" id="laravel">
+                            <label class="form-check-label" for="laravel">Laravel</label>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-check">
+                            <input class="form-check-input topic" type="checkbox" value="MySQL" id="mysql">
+                            <label class="form-check-label" for="mysql">MySQL / Databases</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input topic" type="checkbox" value="APIs" id="apis">
+                            <label class="form-check-label" for="apis">APIs</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="motivation">Why do you want to join this class? *</label>
+                    <textarea id="motivation" class="form-control" name="motivation" rows="4"
+                              placeholder="Tell us what you hope to learn or build..."
+                              required minlength="10"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="preferredTime">Preferred Learning Time *</label>
+                    <select id="preferredTime" class="form-select" name="preferred_time" required>
+                        <option value="">Select your preferred time</option>
+                        <option value="Morning">Morning</option>
+                        <option value="Afternoon">Afternoon</option>
+                        <option value="Evening">Evening</option>
                     </select>
                 </div>
-            </div>
 
-            <!-- Course Information -->
-            <h5 class="section-title">03. Course Information</h5>
+                <h5 class="section-title">04. Free Class Confirmation</h5>
 
-            <label class="form-label mb-3">
-                Which topics are you interested in learning? *
-            </label>
-
-            <div class="row mb-3">
-                <div class="col-6">
-                    <div class="form-check">
-                        <input class="form-check-input topic" type="checkbox" value="HTML" id="html">
-                        <label class="form-check-label" for="html">HTML</label>
-                    </div>
-
-                    <div class="form-check">
-                        <input class="form-check-input topic" type="checkbox" value="CSS" id="css">
-                        <label class="form-check-label" for="css">CSS</label>
-                    </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="freeClass" required>
+                    <label class="form-check-label" for="freeClass">
+                        I understand that the X-Hub web development class covering frontend
+                        and backend development is completely free of charge, with no
+                        registration fee or tuition fee.
+                    </label>
                 </div>
 
-                <div class="col-6">
-                    <div class="form-check">
-                        <input class="form-check-input topic" type="checkbox" value="Bootstrap" id="bootstrap">
-                        <label class="form-check-label" for="bootstrap">Bootstrap</label>
-                    </div>
-
-                    <div class="form-check">
-                        <input class="form-check-input topic" type="checkbox" value="Tailwind CSS" id="tailwind">
-                        <label class="form-check-label" for="tailwind">Tailwind CSS</label>
-                    </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="announcements" required>
+                    <label class="form-check-label" for="announcements">
+                        I agree to receive important class announcements, updates, and
+                        learning materials through my provided contact details.
+                    </label>
                 </div>
-            </div>
 
-            <div class="mb-3">
-                <label class="form-label">Why do you want to join this class? *</label>
-                <textarea class="form-control" name="motivation" rows="4"
-                          placeholder="Tell us why you want to learn frontend development..."
-                          required minlength="10"></textarea>
-            </div>
+                <button type="submit" class="submit-btn" id="submitBtn">Submit Free Registration →</button>
+                <div class="message" id="message" role="status" aria-live="polite"></div>
+            </form>
+        </div>
+    </main>
 
-            <div class="mb-3">
-                <label class="form-label">Preferred Learning Time *</label>
-                <select class="form-select" name="preferred_time" required>
-                    <option value="">Select your preferred time</option>
-                    <option value="Morning">Morning</option>
-                    <option value="Afternoon">Afternoon</option>
-                    <option value="Evening">Evening</option>
-                </select>
-            </div>
+    <footer class="footer">
+        © 2026 X-Hub. Learn. Code. Build. | Free Online Web Development Class
+    </footer>
 
-            <!-- Agreement -->
-            <h5 class="section-title">04. Agreement</h5>
+    <!-- Supabase JavaScript Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-            <div class="form-check">
-                <input class="form-check-input" type="checkbox" id="freeClass" required>
-                <label class="form-check-label" for="freeClass">
-                    I understand that this is a free online frontend development class.
-                </label>
-            </div>
+    <script>
+        // Keep your Supabase project URL and Publishable key here.
+        // Never put a Supabase secret/service-role key in frontend code.
+        const SUPABASE_URL = "https://uwlwhlzuvwrgmgzxeelu.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_33HHGFUUEjCJ-y-1WwuFhw_88hFXyvz";
 
-            <div class="form-check">
-                <input class="form-check-input" type="checkbox" id="announcements" required>
-                <label class="form-check-label" for="announcements">
-                    I agree to receive class announcements and learning materials.
-                </label>
-            </div>
+        const supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_ANON_KEY
+        );
 
-            <button type="submit" class="submit-btn" id="submitBtn">
-                Submit Registration →
-            </button>
+        const form = document.getElementById("registrationForm");
+        const submitBtn = document.getElementById("submitBtn");
+        const message = document.getElementById("message");
 
-            <div class="message" id="message"></div>
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            message.style.display = "none";
 
-        </form>
-    </div>
-</div>
+            // The selected topics are saved in the existing learning_topics array column.
+            const selectedTopics = Array.from(
+                document.querySelectorAll(".topic:checked")
+            ).map(topic => topic.value);
 
-<footer class="footer">
-    © 2026 X-Hub. Learn. Code. Build.
-</footer>
-
-<!-- Supabase JavaScript Library -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-    // 1. Add your Supabase project details here
-    const SUPABASE_URL = "https://uwlwhlzuvwrgmgzxeelu.supabase.co";
-
-    const SUPABASE_ANON_KEY = "sb_publishable_33HHGFUUEjCJ-y-1WwuFhw_88hFXyvz";
-
-    // 2. Connect to Supabase
-    const supabaseClient = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_ANON_KEY
-    );
-
-    const form = document.getElementById("registrationForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const message = document.getElementById("message");
-
-    form.addEventListener("submit", async function(event) {
-        event.preventDefault();
-
-        message.style.display = "none";
-
-        // Check selected learning topics
-        const selectedTopics = Array.from(
-            document.querySelectorAll(".topic:checked")
-        ).map(topic => topic.value);
-
-        if (selectedTopics.length === 0) {
-            showMessage("Please select at least one learning topic.", "error");
-            return;
-        }
-
-        if (!form.reportValidity()) {
-            return;
-        }
-
-        // Get form data
-        const formData = new FormData(form);
-
-        const registration = {
-            full_name: formData.get("full_name").trim(),
-            email: formData.get("email").trim().toLowerCase(),
-            whatsapp: formData.get("whatsapp").trim(),
-            country: formData.get("country").trim(),
-            experience_level: formData.get("experience_level"),
-            has_laptop: formData.get("has_laptop"),
-            has_internet: formData.get("has_internet"),
-            learning_topics: selectedTopics,
-            motivation: formData.get("motivation").trim(),
-            preferred_time: formData.get("preferred_time"),
-            terms_accepted: true
-        };
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Submitting...";
-
-        try {
-            const { error } = await supabaseClient
-                .from("course_registrations")
-                .insert([registration]);
-
-            if (error) {
-                if (error.code === "23505") {
-                    throw new Error("This email address has already been registered.");
-                }
-
-                throw error;
+            if (selectedTopics.length === 0) {
+                showMessage("Please select at least one learning topic.", "error");
+                return;
             }
 
-            showMessage(
-                "Registration successful! Welcome to X-Hub. We will contact you with further class information.",
-                "success"
-            );
+            if (!form.reportValidity()) return;
 
-            form.reset();
+            const formData = new FormData(form);
 
-        } catch (error) {
-            console.error(error);
+            // Keep the existing Supabase table and column names unchanged.
+            const registration = {
+                full_name: formData.get("full_name").trim(),
+                email: formData.get("email").trim().toLowerCase(),
+                whatsapp: formData.get("whatsapp").trim(),
+                country: formData.get("country").trim(),
+                experience_level: formData.get("experience_level"),
+                has_laptop: formData.get("has_laptop"),
+                has_internet: formData.get("has_internet"),
+                learning_topics: selectedTopics,
+                motivation: formData.get("motivation").trim(),
+                preferred_time: formData.get("preferred_time"),
+                terms_accepted: true
+            };
 
-            showMessage(
-                error.message || "Something went wrong. Please try again.",
-                "error"
-            );
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Submitting your registration...";
 
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = "Submit Registration →";
+            try {
+                const { error } = await supabaseClient
+                    .from("course_registrations")
+                    .insert([registration]);
+
+                if (error) {
+                    if (error.code === "23505") {
+                        throw new Error("This email address has already been registered.");
+                    }
+                    throw error;
+                }
+
+                showMessage(
+                    "Registration successful! Welcome to X-Hub. We will contact you with further class information.",
+                    "success"
+                );
+
+                form.reset();
+            } catch (error) {
+                console.error("Registration error:", error);
+                showMessage(
+                    error.message || "Something went wrong. Please try again.",
+                    "error"
+                );
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Submit Free Registration →";
+            }
+        });
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.style.display = "block";
+
+            if (type === "success") {
+                message.style.background = "rgba(25, 135, 84, .15)";
+                message.style.color = "#75e0a7";
+                message.style.border = "1px solid #198754";
+            } else {
+                message.style.background = "rgba(220, 53, 69, .15)";
+                message.style.color = "#ff8585";
+                message.style.border = "1px solid #dc3545";
+            }
+
+            message.scrollIntoView({ behavior: "smooth", block: "center" });
         }
-    });
 
-    function showMessage(text, type) {
-        message.textContent = text;
-        message.style.display = "block";
+        // Reveal sections as the visitor scrolls down the page.
+        const revealItems = document.querySelectorAll(".reveal");
 
-        if (type === "success") {
-            message.style.background = "rgba(25, 135, 84, .15)";
-            message.style.color = "#75e0a7";
-            message.style.border = "1px solid #198754";
+        if ("IntersectionObserver" in window) {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealItems.forEach(item => revealObserver.observe(item));
         } else {
-            message.style.background = "rgba(220, 53, 69, .15)";
-            message.style.color = "#ff8585";
-            message.style.border = "1px solid #dc3545";
+            revealItems.forEach(item => item.classList.add("visible"));
         }
-
-        message.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-</script>
-
+    </script>
 </body>
 </html>
