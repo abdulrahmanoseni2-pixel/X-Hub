@@ -5,15 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080d1b">
     <title>X-Hub | Free Full-Stack Web Development Class</title>
-
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <style>
         :root {
             --blue: #1266f1;
@@ -22,11 +19,8 @@
             --panel: #101a2e;
             --muted: #aab5c9;
         }
-
         * { box-sizing: border-box; }
-
         html { scroll-behavior: smooth; }
-
         body {
             margin: 0;
             overflow-x: hidden;
@@ -38,31 +32,57 @@
             color: #fff;
             min-height: 100vh;
         }
-
         .navbar {
             position: relative;
             z-index: 2;
-            background: rgba(13, 20, 38, .92);
+            background: #0d1426;
             border-bottom: 1px solid #202c43;
-            padding: 13px 15px;
+            padding: 15px 28px;
             backdrop-filter: blur(12px);
         }
 
-        .logo {
-            display: block;
-            width: min(100%, 310px);
-            height: auto;
-            margin: 0 auto;
-            animation: logoFloat 4s ease-in-out infinite;
+        .brand-container {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0;
         }
 
+        .brand-text h1 {
+            margin: 0;
+            color: #fff;
+            font-size: 38px;
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand-x { color: #fff; }
+        .brand-hub { color: var(--cyan); }
+
+        .brand-text p {
+            margin: 4px 0 0;
+            color: var(--cyan);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .brand-mark {
+            display: block;
+            width: 82px;
+            height: 58px;
+            object-fit: contain;
+            animation: logoFloat 4s ease-in-out infinite;
+            user-select: none;
+        }
         .hero {
             position: relative;
             isolation: isolate;
             text-align: center;
             padding: 76px 15px 48px;
         }
-
         .hero::before,
         .hero::after {
             content: "";
@@ -75,10 +95,8 @@
             opacity: .22;
             animation: glowDrift 9s ease-in-out infinite alternate;
         }
-
         .hero::before { background: var(--blue); top: 20px; left: 8%; }
         .hero::after { background: var(--cyan); right: 8%; bottom: 0; animation-delay: -4s; }
-
         .hero .tag {
             display: inline-flex;
             align-items: center;
@@ -94,7 +112,6 @@
             margin-bottom: 22px;
             animation: fadeDown .8s both;
         }
-
         .hero h1 {
             max-width: 900px;
             margin: 0 auto;
@@ -104,7 +121,6 @@
             letter-spacing: -1.7px;
             animation: fadeUp .9s .1s both;
         }
-
         .hero h1 span {
             display: inline-block;
             background: linear-gradient(90deg, #fff, var(--cyan), #65a0ff);
@@ -114,7 +130,6 @@
             background-clip: text;
             animation: gradientMove 5s linear infinite;
         }
-
         .hero p {
             color: var(--muted);
             font-size: 14px;
@@ -123,7 +138,6 @@
             line-height: 1.9;
             animation: fadeUp .9s .25s both;
         }
-
         .hero-actions {
             display: flex;
             justify-content: center;
@@ -132,7 +146,6 @@
             margin-top: 28px;
             animation: fadeUp .9s .4s both;
         }
-
         .hero-btn {
             display: inline-block;
             padding: 13px 22px;
@@ -142,21 +155,17 @@
             font-weight: 700;
             transition: transform .25s, box-shadow .25s, background .25s;
         }
-
         .hero-btn.primary {
             color: #fff;
             background: linear-gradient(90deg, var(--blue), #00bce8);
             box-shadow: 0 8px 25px rgba(18, 102, 241, .2);
         }
-
         .hero-btn.secondary {
             color: var(--cyan);
             border: 1px solid rgba(0, 212, 255, .4);
             background: rgba(0, 212, 255, .05);
         }
-
         .hero-btn:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0, 212, 255, .15); }
-
         .free-strip {
             width: min(920px, calc(100% - 30px));
             margin: 0 auto 55px;
@@ -167,19 +176,15 @@
             border-radius: 16px;
             box-shadow: 0 15px 50px rgba(0, 0, 0, .15);
         }
-
         .free-strip strong { color: var(--cyan); }
-
         .content-section {
             width: min(1050px, calc(100% - 30px));
             margin: 0 auto 65px;
         }
-
         .section-heading {
             text-align: center;
             margin-bottom: 28px;
         }
-
         .section-heading .eyebrow {
             color: var(--cyan);
             font-size: 11px;
@@ -187,13 +192,11 @@
             letter-spacing: 2px;
             text-transform: uppercase;
         }
-
         .section-heading h2 {
             font-size: clamp(24px, 4vw, 34px);
             font-weight: 800;
             margin: 9px 0;
         }
-
         .section-heading p {
             color: var(--muted);
             font-size: 13px;
@@ -201,7 +204,6 @@
             max-width: 650px;
             margin: 0 auto;
         }
-
         .learning-card {
             height: 100%;
             padding: 27px;
@@ -210,13 +212,11 @@
             border: 1px solid #263650;
             transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
         }
-
         .learning-card:hover {
             transform: translateY(-7px);
             border-color: rgba(0, 212, 255, .55);
             box-shadow: 0 18px 40px rgba(0, 0, 0, .22);
         }
-
         .learning-icon {
             display: grid;
             place-items: center;
@@ -228,23 +228,19 @@
             background: rgba(0, 212, 255, .1);
             font-size: 23px;
         }
-
         .learning-card h3 {
             font-size: 19px;
             font-weight: 700;
             margin-bottom: 10px;
         }
-
         .learning-card p,
         .learning-card li {
             color: var(--muted);
             font-size: 12px;
             line-height: 1.85;
         }
-
         .learning-card ul { padding-left: 18px; margin: 14px 0 0; }
         .learning-card li { padding: 3px 0; }
-
         .journey-note {
             margin-top: 20px;
             padding: 18px 20px;
@@ -255,12 +251,10 @@
             font-size: 12px;
             line-height: 1.8;
         }
-
         .registration-wrap {
             width: min(800px, calc(100% - 30px));
             margin: 0 auto 70px;
         }
-
         .registration-card {
             background: rgba(16, 26, 46, .96);
             border: 1px solid #263650;
@@ -268,7 +262,6 @@
             padding: 35px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, .18);
         }
-
         .form-intro {
             color: var(--muted);
             font-size: 13px;
@@ -276,7 +269,6 @@
             margin-top: -8px;
             margin-bottom: 22px;
         }
-
         .section-title {
             font-size: 16px;
             font-weight: 700;
@@ -285,16 +277,13 @@
             padding-bottom: 12px;
             border-bottom: 1px solid #293850;
         }
-
         .section-title:first-child { margin-top: 0; }
-
         .form-label {
             color: #e5eaf3;
             font-size: 12px;
             font-weight: 500;
             margin-bottom: 9px;
         }
-
         .form-control,
         .form-select {
             background: #0b1324;
@@ -304,7 +293,6 @@
             border-radius: 8px;
             font-size: 13px;
         }
-
         .form-control:focus,
         .form-select:focus {
             background: #0b1324;
@@ -312,21 +300,18 @@
             border-color: var(--cyan);
             box-shadow: 0 0 0 3px rgba(0, 212, 255, .12);
         }
-
         .form-control::placeholder { color: #718096; }
         .form-select option { background: #101a2e; color: #fff; }
         .form-check { margin-bottom: 12px; }
         .form-check-label { color: #c5cede; font-size: 12px; line-height: 1.7; }
         .form-check-input { background-color: #0b1324; border-color: #50617c; }
         .form-check-input:checked { background-color: var(--blue); border-color: var(--blue); }
-
         .topic-group-title {
             color: #fff;
             font-size: 13px;
             font-weight: 700;
             margin: 12px 0;
         }
-
         .submit-btn {
             width: 100%;
             background: linear-gradient(90deg, #1266f1, #00bce8);
@@ -339,10 +324,8 @@
             margin-top: 20px;
             transition: .3s;
         }
-
         .submit-btn:hover { opacity: .92; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0, 188, 232, .2); }
         .submit-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
-
         .message {
             display: none;
             padding: 13px;
@@ -351,7 +334,6 @@
             font-size: 13px;
             line-height: 1.7;
         }
-
         .footer {
             text-align: center;
             color: #718096;
@@ -359,47 +341,42 @@
             padding: 25px 10px;
             border-top: 1px solid #202c43;
         }
-
         .reveal {
             opacity: 0;
             transform: translateY(24px);
             transition: opacity .7s ease, transform .7s ease;
         }
-
         .reveal.visible { opacity: 1; transform: translateY(0); }
-
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(22px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
         @keyframes fadeDown {
             from { opacity: 0; transform: translateY(-15px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
         @keyframes logoFloat {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-5px); }
         }
-
         @keyframes glowDrift {
             from { transform: translate3d(-10px, 0, 0) scale(.9); }
             to { transform: translate3d(18px, 18px, 0) scale(1.12); }
         }
-
         @keyframes gradientMove {
             to { background-position: 200% center; }
         }
-
         @media (max-width: 576px) {
+            .navbar { padding: 12px 18px; }
+            .brand-text h1 { font-size: 29px; }
+            .brand-text p { font-size: 10px; }
+            .brand-mark { width: 58px; height: 42px; }
             .hero { padding-top: 52px; }
             .hero h1 { letter-spacing: -1px; }
             .registration-card { padding: 23px 17px; }
             .learning-card { padding: 22px; }
             .free-strip { padding: 18px 15px; }
         }
-
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 scroll-behavior: auto !important;
@@ -411,13 +388,17 @@
         }
     </style>
 </head>
-
 <body>
     <!-- Brand -->
-    <nav class="navbar">
-        <img src="./xhub-logo.jpeg" alt="X-Hub — Learn. Code. Build." class="logo">
+        <nav class="navbar">
+        <div class="brand-container">
+            <div class="brand-text">
+                <h1><span class="brand-x">X-</span><span class="brand-hub">Hub</span></h1>
+                <p>Learn. Build. Innovate.</p>
+            </div>
+            <img src="/xhub-logo.png" class="brand-mark" alt="X-Hub blue X logo">
+        </div>
     </nav>
-
     <!-- Hero -->
     <header class="hero">
         <div class="tag">🎓 100% FREE ONLINE TRAINING</div>
@@ -437,7 +418,6 @@
             <a class="hero-btn secondary" href="#curriculum">Explore What You'll Learn</a>
         </div>
     </header>
-
     <section class="free-strip reveal">
         <h2 class="h5 fw-bold mb-2">Your coding journey starts here.</h2>
         <p class="mb-2 text-white-50 small">
@@ -445,7 +425,6 @@
         </p>
         <strong class="small">FREE ENROLLMENT · NO REGISTRATION FEE · NO TUITION FEE</strong>
     </section>
-
     <!-- Course information -->
     <section class="content-section reveal" id="curriculum">
         <div class="section-heading">
@@ -456,7 +435,6 @@
                 and backend work together to power a website or web application.
             </p>
         </div>
-
         <div class="row g-4">
             <div class="col-md-6">
                 <article class="learning-card">
@@ -472,7 +450,6 @@
                     </ul>
                 </article>
             </div>
-
             <div class="col-md-6">
                 <article class="learning-card">
                     <div class="learning-icon">⚙️</div>
@@ -488,7 +465,6 @@
                 </article>
             </div>
         </div>
-
         <div class="journey-note">
             <strong class="text-info">From learning to building:</strong>
             The goal is to help you understand how frontend interfaces connect to backend
@@ -496,7 +472,6 @@
             project-based learning as the class progresses.
         </div>
     </section>
-
     <!-- Registration -->
     <main class="registration-wrap reveal">
         <div class="section-heading">
@@ -504,17 +479,14 @@
             <h2>Register for the Free Online Class</h2>
             <p>Complete the form below to express your interest. There is no payment required to register.</p>
         </div>
-
         <div class="registration-card">
             <form id="registrationForm">
                 <h5 class="section-title">01. Your Registration Details</h5>
-
                 <div class="mb-3">
                     <label class="form-label" for="fullName">Full Name *</label>
                     <input id="fullName" type="text" class="form-control" name="full_name"
                            placeholder="Enter your full name" required minlength="2">
                 </div>
-
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label" for="email">Email Address *</label>
@@ -527,15 +499,12 @@
                                placeholder="+234..." required>
                     </div>
                 </div>
-
                 <div class="mb-3">
                     <label class="form-label" for="country">Country *</label>
                     <input id="country" type="text" class="form-control" name="country"
                            placeholder="Enter your country" required>
                 </div>
-
                 <h5 class="section-title">02. Your Learning Background</h5>
-
                 <div class="mb-3">
                     <label class="form-label" for="experience">What is your current coding experience? *</label>
                     <select id="experience" class="form-select" name="experience_level" required>
@@ -545,7 +514,6 @@
                         <option value="Some coding experience">I have some coding experience</option>
                     </select>
                 </div>
-
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label" for="laptop">Do you have a laptop? *</label>
@@ -564,10 +532,8 @@
                         </select>
                     </div>
                 </div>
-
                 <h5 class="section-title">03. What Would You Like to Learn?</h5>
                 <label class="form-label mb-2">Select at least one topic that interests you. *</label>
-
                 <div class="topic-group-title">Frontend Development</div>
                 <div class="row mb-3">
                     <div class="col-6">
@@ -595,7 +561,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="topic-group-title">Backend Development</div>
                 <div class="row mb-3">
                     <div class="col-6">
@@ -619,14 +584,12 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="mb-3">
                     <label class="form-label" for="motivation">Why do you want to join this class? *</label>
                     <textarea id="motivation" class="form-control" name="motivation" rows="4"
                               placeholder="Tell us what you hope to learn or build..."
                               required minlength="10"></textarea>
                 </div>
-
                 <div class="mb-3">
                     <label class="form-label" for="preferredTime">Preferred Learning Time *</label>
                     <select id="preferredTime" class="form-select" name="preferred_time" required>
@@ -636,9 +599,7 @@
                         <option value="Evening">Evening</option>
                     </select>
                 </div>
-
                 <h5 class="section-title">04. Free Class Confirmation</h5>
-
                 <div class="form-check">
                     <input class="form-check-input" type="checkbox" id="freeClass" required>
                     <label class="form-check-label" for="freeClass">
@@ -647,7 +608,6 @@
                         registration fee or tuition fee.
                     </label>
                 </div>
-
                 <div class="form-check">
                     <input class="form-check-input" type="checkbox" id="announcements" required>
                     <label class="form-check-label" for="announcements">
@@ -655,53 +615,41 @@
                         learning materials through my provided contact details.
                     </label>
                 </div>
-
                 <button type="submit" class="submit-btn" id="submitBtn">Submit Free Registration →</button>
                 <div class="message" id="message" role="status" aria-live="polite"></div>
             </form>
         </div>
     </main>
-
     <footer class="footer">
         © 2026 X-Hub. Learn. Code. Build. | Free Online Web Development Class
     </footer>
-
     <!-- Supabase JavaScript Library -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
     <script>
         // Keep your Supabase project URL and Publishable key here.
         // Never put a Supabase secret/service-role key in frontend code.
         const SUPABASE_URL = "https://uwlwhlzuvwrgmgzxeelu.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_33HHGFUUEjCJ-y-1WwuFhw_88hFXyvz";
-
         const supabaseClient = window.supabase.createClient(
             SUPABASE_URL,
             SUPABASE_ANON_KEY
         );
-
         const form = document.getElementById("registrationForm");
         const submitBtn = document.getElementById("submitBtn");
         const message = document.getElementById("message");
-
         form.addEventListener("submit", async function(event) {
             event.preventDefault();
             message.style.display = "none";
-
             // The selected topics are saved in the existing learning_topics array column.
             const selectedTopics = Array.from(
                 document.querySelectorAll(".topic:checked")
             ).map(topic => topic.value);
-
             if (selectedTopics.length === 0) {
                 showMessage("Please select at least one learning topic.", "error");
                 return;
             }
-
             if (!form.reportValidity()) return;
-
             const formData = new FormData(form);
-
             // Keep the existing Supabase table and column names unchanged.
             const registration = {
                 full_name: formData.get("full_name").trim(),
@@ -716,27 +664,22 @@
                 preferred_time: formData.get("preferred_time"),
                 terms_accepted: true
             };
-
             submitBtn.disabled = true;
             submitBtn.textContent = "Submitting your registration...";
-
             try {
                 const { error } = await supabaseClient
                     .from("course_registrations")
                     .insert([registration]);
-
                 if (error) {
                     if (error.code === "23505") {
                         throw new Error("This email address has already been registered.");
                     }
                     throw error;
                 }
-
                 showMessage(
                     "Registration successful! Welcome to X-Hub. We will contact you with further class information.",
                     "success"
                 );
-
                 form.reset();
             } catch (error) {
                 console.error("Registration error:", error);
@@ -749,11 +692,9 @@
                 submitBtn.textContent = "Submit Free Registration →";
             }
         });
-
         function showMessage(text, type) {
             message.textContent = text;
             message.style.display = "block";
-
             if (type === "success") {
                 message.style.background = "rgba(25, 135, 84, .15)";
                 message.style.color = "#75e0a7";
@@ -763,13 +704,10 @@
                 message.style.color = "#ff8585";
                 message.style.border = "1px solid #dc3545";
             }
-
             message.scrollIntoView({ behavior: "smooth", block: "center" });
         }
-
         // Reveal sections as the visitor scrolls down the page.
         const revealItems = document.querySelectorAll(".reveal");
-
         if ("IntersectionObserver" in window) {
             const revealObserver = new IntersectionObserver((entries, observer) => {
                 entries.forEach(entry => {
@@ -779,7 +717,6 @@
                     }
                 });
             }, { threshold: 0.12 });
-
             revealItems.forEach(item => revealObserver.observe(item));
         } else {
             revealItems.forEach(item => item.classList.add("visible"));
